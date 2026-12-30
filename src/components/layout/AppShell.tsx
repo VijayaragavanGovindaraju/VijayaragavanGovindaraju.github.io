@@ -20,6 +20,7 @@ export const openBuilderQr = () => window.dispatchEvent(new Event('builder-qr'))
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter()
   const path = usePathname().replace(/\/+$/, '') || '/'
+  const isOverview = path === '/'
   const [overlay, setOverlay] = useState<{ kind: Overlay; path: string } | null>(null)
   const [faq, setFaq] = useState<number | null>(null)
   const [notice, setNotice] = useState('')
@@ -77,26 +78,34 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }
 
-  return <MotionConfig reducedMotion="user">
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <TopBar onSearch={() => open('search')} onMenu={() => open('menu')} onQr={() => open('qr')} />
-    <div className="workspace-frame">
-      <div className="desktop-rail"><LeftRail scope="desktop" /></div>
-      <div className="workspace-main">
-        <Breadcrumbs />
-        <main id="main-content" tabIndex={-1}>{children}</main>
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <TopBar onSearch={() => open('search')} onMenu={() => open('menu')} onQr={() => open('qr')} />
+      <div className={`workspace-frame ${isOverview ? 'is-wide' : ''}`}>
+        <div className="desktop-rail"><LeftRail scope="desktop" /></div>
+        <div className="workspace-main">
+          {!isOverview && <Breadcrumbs />}
+          <main id="main-content" tabIndex={-1}>{children}</main>
+        </div>
+        {!isOverview && <RightRail onQr={() => open('qr')} faq={faq} onFaq={setFaq} />}
       </div>
-      <RightRail onQr={() => open('qr')} faq={faq} onFaq={setFaq} />
-    </div>
-    <div className={notice ? 'toast' : 'sr-only'} role="status">{notice}</div>
-    {activeOverlay === 'search' && <CommandPalette onClose={close} onChoose={choose} />}
-    {activeOverlay === 'menu' && <Modal onClose={close} title="Navigation" className="drawer"><LeftRail scope="mobile" onNavigate={close} /></Modal>}
-    {activeOverlay === 'qr' && <Modal onClose={close} title="Builder URL">
-      <div className="qr-modal-content">
-        <QrCode size={252} />
-        <a href={data.profile.portfolioUrl} target="_blank" rel="noopener noreferrer">{data.profile.portfolioUrl}</a>
-        <CopyButton value={data.profile.portfolioUrl} />
-      </div>
-    </Modal>}
-  </MotionConfig>
+      <div className={notice ? 'toast' : 'sr-only'} role="status">{notice}</div>
+      {activeOverlay === 'search' && <CommandPalette onClose={close} onChoose={choose} />}
+      {activeOverlay === 'menu' && (
+        <Modal onClose={close} title="Navigation" className="drawer">
+          <LeftRail scope="mobile" onNavigate={close} />
+        </Modal>
+      )}
+      {activeOverlay === 'qr' && (
+        <Modal onClose={close} title="Builder URL">
+          <div className="qr-modal-content">
+            <QrCode size={252} />
+            <a href={data.profile.portfolioUrl} target="_blank" rel="noopener noreferrer">{data.profile.portfolioUrl}</a>
+            <CopyButton value={data.profile.portfolioUrl} />
+          </div>
+        </Modal>
+      )}
+    </MotionConfig>
+  )
 }

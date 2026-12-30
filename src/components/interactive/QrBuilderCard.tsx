@@ -10,7 +10,7 @@ export function QrCode({ size = 100 }: { size?: number }) {
   return <svg className="qr-code" width={size} height={size} viewBox={`0 0 ${qrSize} ${qrSize}`}
     role="img" aria-label={`QR code for ${data.profile.portfolioUrl}`} shapeRendering="crispEdges">
     <rect width={qrSize} height={qrSize} fill="#ffffff" />
-    <path d={qrPath} fill="#7c3aed" />
+    <path d={qrPath} fill="#0066ff" />
   </svg>
 }
 

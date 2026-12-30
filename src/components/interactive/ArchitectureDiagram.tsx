@@ -7,9 +7,9 @@ import type { ArchitectureNode, Project } from '@/data/portfolioData'
 import { architectureLayout, nodeHeight, nodeWidth } from '@/lib/architectureLayout'
 
 const nodeKinds = {
-  client: [Laptop, '#38BDF8'], service: [Box, '#4ADE80'], database: [Database, '#FACC15'],
-  api: [Cable, '#F472B6'], queue: [Layers3, '#38BDF8'], external: [Cloud, '#F87171'],
-  security: [Shield, '#F87171'], ai: [Sparkles, '#8B5CF6'], other: [Radio, '#4ADE80'],
+  client: [Laptop, '#06B6D4'], service: [Box, '#10B981'], database: [Database, '#F59E0B'],
+  api: [Cable, '#0066FF'], queue: [Layers3, '#0EA5E9'], external: [Cloud, '#FF3621'],
+  security: [Shield, '#E11D48'], ai: [Sparkles, '#4F46E5'], other: [Radio, '#10B981'],
 } as const satisfies Record<ArchitectureNode['kind'], readonly [typeof Box, string]>
 
 export function ArchitecturePreview({ project }: { project: Project }) {
@@ -17,11 +17,11 @@ export function ArchitecturePreview({ project }: { project: Project }) {
   const graph = architectureLayout(project.architecture)
   return <div className="graph-preview dot-grid">
     <svg viewBox={`0 0 ${graph.width} ${graph.height}`} role="img" aria-label={`${project.title} architecture preview`}>
-      {graph.edges.map((edge, index) => <path key={index} d={edge.d} fill="none" stroke="#8B5CF6" strokeWidth="2" />)}
+      {graph.edges.map((edge, index) => <path key={index} d={edge.d} fill="none" stroke="#0066FF" strokeWidth="2" opacity="0.65" />)}
       {graph.nodes.map(node => {
         const [Icon, color] = nodeKinds[node.kind]
         return <g key={node.id} transform={`translate(${node.x} ${node.y})`}>
-          <rect width={nodeWidth} height={nodeHeight} rx="6" fill="#fff" stroke="#CBD5E1" strokeWidth="2" />
+          <rect width={nodeWidth} height={nodeHeight} rx="7" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
           <Icon x={12} y={19} width={17} height={17} color="#64748B" />
           <circle cx="143" cy="10" r="4" fill={color} />
           <text x="36" y="33" className="preview-label">{node.label}</text>
@@ -45,12 +45,12 @@ export function ArchitectureDiagram({ project }: { project: Project }) {
       <svg viewBox={`0 0 ${graph.width} ${graph.height}`} style={{ minWidth: Math.min(graph.width, 760) }}
         role="group" aria-label={`${project.title} architecture. Select a node to inspect it.`}>
         <defs><marker id={id} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-          <path d="M0 0L8 4 0 8z" fill="#7C3AED" />
+          <path d="M0 0L8 4 0 8z" fill="#0066FF" />
         </marker></defs>
         {graph.edges.map((edge, index) => <g key={index}>
-          <motion.path d={edge.d} fill="none" stroke="#7C3AED" strokeWidth="1.5" markerEnd={`url(#${id})`}
+          <motion.path d={edge.d} fill="none" stroke="#0066FF" strokeWidth="1.6" markerEnd={`url(#${id})`}
             initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduced ? 0 : .42, delay: reduced ? 0 : index * .035 }} />
-          <path className="edge-dash" d={edge.d} fill="none" stroke="#C4B5FD" strokeWidth="2" strokeDasharray="3 10" />
+          <path className="edge-dash" d={edge.d} fill="none" stroke="#38BDF8" strokeWidth="2" strokeDasharray="3 10" />
           {edge.label && <text className="edge-label" textAnchor="middle" x={edge.labelX} y={edge.labelY}>{edge.label}</text>}
         </g>)}
         {graph.nodes.map(node => {
@@ -60,7 +60,7 @@ export function ArchitectureDiagram({ project }: { project: Project }) {
             onClick={() => setSelected(node.id)} onKeyDown={event => {
               if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(node.id) }
             }}>
-            <rect width={nodeWidth} height={nodeHeight} rx="6" fill="#fff" stroke={current.id === node.id ? '#7C3AED' : '#CBD5E1'} strokeWidth={current.id === node.id ? '2' : '1'} />
+            <rect width={nodeWidth} height={nodeHeight} rx="7" fill="var(--surface)" stroke={current.id === node.id ? '#0066FF' : 'var(--line-strong)'} strokeWidth={current.id === node.id ? '2' : '1'} />
             <circle cx="14" cy="12" r="4" fill={color} />
             <Icon x={11} y={27} width={15} height={15} color="#64748B" />
             <text x="34" y="38" className="node-label">{node.label}</text>

@@ -9,14 +9,23 @@ const sans = localFont({ src: './fonts/inter.woff2', variable: '--font-sans', we
 const mono = localFont({ src: './fonts/jetbrains-mono.ttf', variable: '--font-mono', weight: '400', display: 'swap' })
 const { profile } = portfolioData
 
+const themeInitScript = `try{const t=localStorage.getItem('builder-theme');const m=t==='dark'?'dark':'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m}catch{document.documentElement.dataset.theme='light'}`
+
 export const metadata: Metadata = {
-  title: { default: profile.fullName, template: `%s | ${profile.fullName}` },
+  title: { default: `${profile.fullName} — ${profile.headline}`, template: `%s | ${profile.fullName}` },
   description: profile.bio,
   icons: { icon: '/favicon.svg' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-    <body><AppShell>{children}</AppShell></body>
-  </html>
+  return (
+    <html lang="en" data-theme="light" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  )
 }

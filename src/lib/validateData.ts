@@ -32,6 +32,9 @@ requireUnique(skills.map(skill => skill.name), 'skill names')
 requireUnique(credentials.map(credential => credential.id), 'credential IDs')
 for (const project of projects) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)) throw new Error(`Invalid slug: ${project.slug}`)
+  if (project.visibility !== 'public' && project.visibility !== 'architecture-highlight' && (project.repoUrl || project.demoUrl)) {
+    throw new Error(`Non-public project must not expose external links: ${project.slug}`)
+  }
   const ids = project.architecture.nodes.map(node => node.id)
   requireUnique(ids, `architecture nodes in ${project.slug}`)
   for (const edge of project.architecture.edges) {

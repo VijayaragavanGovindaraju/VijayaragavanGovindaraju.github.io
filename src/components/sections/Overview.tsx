@@ -1,61 +1,117 @@
-import Image from 'next/image'
+'use client'
+
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Award, Code2, FileDown, FolderKanban, LayoutGrid, MapPin, Terminal } from 'lucide-react'
-import { portfolioData as data } from '@/data/portfolioData'
-import { pages } from '@/lib/routes'
-import { PixelAvatar } from '@/components/interactive/PixelAvatar'
-import { BauhausDivider } from '@/components/interactive/BauhausGrid'
-import { ProjectCard } from '@/components/interactive/ProjectCard'
+import { ArrowRight, ArrowUpRight, Award, Github, Layers3, MapPin, ShieldCheck, Sparkles } from 'lucide-react'
+import { CREDENTIAL_COUNTS, DATABRICKS_WALLET, portfolioData as data } from '@/data/portfolioData'
+import { github } from '@/lib/routes'
+import { SpatialControlPlane } from '@/components/interactive/SpatialControlPlane'
+import { CapabilitiesMatrix } from '@/components/interactive/CapabilitiesMatrix'
+import { CredentialVault } from '@/components/interactive/CredentialVault'
+import { FeaturedProjectsShowcase } from '@/components/interactive/ProjectShowcase'
+import { FaqAccordion } from '@/components/interactive/FaqAccordion'
+import { QrBuilderCard } from '@/components/interactive/QrBuilderCard'
+import { openBuilderQr } from '@/components/layout/AppShell'
+import { useState } from 'react'
 
 export function Overview() {
-  const { profile, projects, credentials, skills } = data
-  const featured = projects.filter(project => project.featured)
-  const metrics = [
-    { label: 'Projects', total: projects.length, href: '/projects', Icon: FolderKanban },
-    { label: 'Skills', total: skills.length, href: '/stack', Icon: Code2 },
-    { label: 'Credentials', total: credentials.filter(item => item.category !== 'hackathon' && item.category !== 'ctf').length, href: '/credentials', Icon: Award },
-    { label: 'Hackathons & CTFs', total: credentials.filter(item => item.category === 'hackathon' || item.category === 'ctf').length, href: '/credentials#events', Icon: Terminal },
-  ].filter(metric => metric.total)
-  return <div className="page-content overview">
-    <section className="hero panel dot-grid">
-      <div className="hero-inner">
-        <div className="hero-profile">
-          {profile.avatar
-            ? <Image src={profile.avatar.image} alt={profile.fullName} width={profile.avatar.width} height={profile.avatar.height} className="hero-avatar" priority />
-            : <PixelAvatar size={62} />}
-          <span className="eyebrow hero-role">{profile.headline}</span>
+  const { profile, projects, skills } = data
+  const [faq, setFaq] = useState<number | null>(null)
+
+  return (
+    <div className="page-content overview">
+      {/* ── Hero × 3D Spatial Control Plane ── */}
+      <section className="hero-stage" aria-label="Hero and 3D Control Plane">
+        <div className="hero-copy">
+          <div className="hero-badge-row">
+            <span className="hero-chip">
+              <Sparkles size={12} /> Builder Center × Quantum Control Plane
+            </span>
+            <span className="hero-chip is-flame">
+              <ShieldCheck size={12} /> {CREDENTIAL_COUNTS.databricksTotal} Databricks Verified
+            </span>
+          </div>
+
+          <h1 className="hero-title">
+            {profile.fullName}
+            <br />
+            <span className="hero-title-accent">Systems Builder</span>
+          </h1>
+
+          <p className="hero-subheadline">{profile.headline}</p>
+          <p className="hero-bio">{profile.bio}</p>
+
+          <div className="button-row">
+            <a className="button button-primary" href="#stack-matrix">
+              <Layers3 size={16} /> Explore 3D Stack
+            </a>
+            <a className="button" href="#credential-vault">
+              <Award size={16} /> View Verified Credentials
+            </a>
+            {github && (
+              <a className="button" href={github.url} target="_blank" rel="noopener noreferrer">
+                <Github size={16} /> GitHub <ArrowUpRight size={14} />
+              </a>
+            )}
+          </div>
+
+          <div className="hero-metrics-inline">
+            <div className="hero-stat">
+              <strong>{CREDENTIAL_COUNTS.databricksTotal}</strong>
+              <span>Databricks Wallet</span>
+            </div>
+            <div className="hero-stat">
+              <strong>{CREDENTIAL_COUNTS.claudeAcademyTotal}</strong>
+              <span>Claude Academy</span>
+            </div>
+            <div className="hero-stat">
+              <strong>{projects.length}</strong>
+              <span>Featured Builds</span>
+            </div>
+          </div>
         </div>
-        <h1>{profile.fullName}</h1>
-        <p>{profile.bio}</p>
-        <div className="button-row">
-          {projects.length > 0 && <Link className="button button-primary" href="/projects">Explore Projects <ArrowRight size={16} /></Link>}
-          {profile.resumePath && <a className="button" href={profile.resumePath} download><FileDown size={16} /> Download Resume <ArrowUpRight size={14} /></a>}
+
+        <SpatialControlPlane />
+      </section>
+
+      {/* ── Live System Status Strip ── */}
+      <section className="status-strip" aria-label="System Status">
+        <span className="eyebrow">Control Plane Status</span>
+        {profile.location && <span><MapPin size={13} /> {profile.location}</span>}
+        <span>{profile.roleLine}</span>
+        <span>{skills.length} mapped capabilities</span>
+        <span>
+          <a className="text-link" href={DATABRICKS_WALLET.walletUrl} target="_blank" rel="noopener noreferrer">
+            Accredible Wallet <ArrowUpRight size={13} />
+          </a>
+        </span>
+      </section>
+
+      {/* ── Interactive 3D Stack / Capabilities Matrix ── */}
+      <CapabilitiesMatrix />
+
+      {/* ── Verified Credential Vault ── */}
+      <CredentialVault compact />
+
+      {/* ── Featured Projects Showcase (with Modal/Drawer Deep-Dives) ── */}
+      <FeaturedProjectsShowcase />
+
+      {/* ── Bottom Workspace Utility Grid: FAQs + Builder QR ── */}
+      <section className="overview-footer-grid" aria-label="Engineering FAQs and Builder ID">
+        <div className="panel detail-panel" style={{ display: 'block' }}>
+          <div className="section-title" style={{ marginBottom: 14 }}>
+            <div>
+              <span className="eyebrow">Architecture Notes</span>
+              <h2 style={{ marginTop: 4 }}>Engineering FAQs</h2>
+            </div>
+            <Link className="text-link" href="/connect">
+              Open CLI Terminal <ArrowRight size={14} />
+            </Link>
+          </div>
+          <FaqAccordion active={faq} onSelect={setFaq} />
         </div>
-      </div>
-      <BauhausDivider />
-    </section>
-    {(profile.location || profile.availability || projects.length || credentials.length) && <section className="status-strip" aria-label="System Status">
-      <span className="eyebrow">System Status</span>
-      {profile.location && <span><MapPin size={14} />{profile.location}</span>}
-      {profile.availability && <span>{profile.availability}</span>}
-      {projects.length > 0 && <span>{projects.length} projects</span>}
-      {credentials.length > 0 && <span>{credentials.length} credentials and events</span>}
-    </section>}
-    {metrics.length > 0 && <section aria-label="Quick launch" className="metric-grid">
-      {metrics.map(({ label, total, href, Icon }) => <Link className="panel metric" href={href} key={label}>
-        <div><span className="metric-icon"><Icon size={17} /></span><ArrowUpRight size={14} /></div>
-        <strong>{total}</strong><span>{label}</span>
-      </Link>)}
-    </section>}
-    {featured.length > 0 && <section>
-      <div className="section-title"><h2>Featured projects</h2><Link className="text-link" href="/projects">Build Catalog <ArrowRight size={15} /></Link></div>
-      <div className="project-grid">{featured.map(project => <ProjectCard project={project} compact key={project.slug} />)}</div>
-    </section>}
-    {pages.length > 1 && <section>
-      <h2 className="section-heading">Workspace</h2>
-      <div className="launch-grid">{pages.filter(page => page.path !== '/').map(page => <Link className="panel launch-card" key={page.path} href={page.path}>
-        <LayoutGrid size={16} /><span>{page.label}</span><ArrowUpRight size={15} />
-      </Link>)}</div>
-    </section>}
-  </div>
+
+        <QrBuilderCard onExpand={openBuilderQr} />
+      </section>
+    </div>
+  )
 }
