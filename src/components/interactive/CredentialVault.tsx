@@ -16,6 +16,7 @@ const TABS: { id: CredentialVaultTab; label: string }[] = [
   { id: 'databricks', label: 'Databricks' },
   { id: 'claude-ai', label: 'Claude / AI' },
   { id: 'cloud', label: 'Cloud' },
+  { id: 'ctf', label: 'CTFs' },
 ]
 
 export function CredentialVault({ compact = false }: { compact?: boolean }) {
@@ -27,6 +28,7 @@ export function CredentialVault({ compact = false }: { compact?: boolean }) {
     databricks: CREDENTIAL_COUNTS.databricksTotal,
     'claude-ai': CREDENTIAL_COUNTS.claudeAcademyTotal,
     cloud: data.credentials.filter(item => item.vaultTab === 'cloud').length,
+    ctf: data.credentials.filter(item => item.vaultTab === 'ctf').length,
   }
 
   const filtered = data.credentials.filter(item => {

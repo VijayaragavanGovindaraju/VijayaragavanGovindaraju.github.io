@@ -4,115 +4,103 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowUpRight,
-  ChevronDown,
-  Code2,
+  Cloud,
   Database,
-  FileDown,
+  FileText,
   FolderKanban,
   Github,
-  Layers3,
   LayoutDashboard,
   Linkedin,
-  Medal,
-  TerminalSquare,
+  Mail,
+  Trophy,
   type LucideIcon,
 } from 'lucide-react'
-import { DATABRICKS_WALLET, portfolioData as data } from '@/data/portfolioData'
-import { github, linkedin, pages, projectPath } from '@/lib/routes'
+import { portfolioData as data } from '@/data/portfolioData'
+import { github, linkedin, routeDomain, type DomainKey } from '@/lib/routes'
 
-type RailLink = { name: string; href: string; Icon: LucideIcon; external?: boolean; download?: boolean; nested?: boolean }
-type RailGroup = { label: string; items: RailLink[] }
-const pagePaths = new Set(pages.map(page => page.path))
-const groups: RailGroup[] = [
-  { label: 'Overview', items: [{ name: 'Control Plane', href: '/', Icon: LayoutDashboard }] },
-  {
-    label: 'Build',
-    items: [
-      { name: 'Projects', href: '/projects', Icon: FolderKanban },
-      ...data.projects.filter(project => project.featured).map(project => ({
-        name: project.title,
-        href: projectPath(project.slug),
-        Icon: Code2,
-        nested: true,
-      })),
-      { name: '3D Stack', href: '/stack', Icon: Layers3 },
-    ],
-  },
-  {
-    label: 'Credentials',
-    items: [
-      { name: 'Credential Vault', href: '/credentials', Icon: Medal },
-      { name: 'Databricks Wallet', href: DATABRICKS_WALLET.walletUrl, Icon: Database, external: true },
-    ],
-  },
-  {
-    label: 'Connect',
-    items: [
-      { name: 'Connect & CLI', href: '/connect', Icon: TerminalSquare },
-      ...(github ? [{ name: github.label, href: github.url, Icon: Github, external: true }] : []),
-      ...(linkedin ? [{ name: linkedin.label, href: linkedin.url, Icon: Linkedin, external: true }] : []),
-      ...(data.profile.resumePath ? [{ name: 'Resume PDF', href: data.profile.resumePath, Icon: FileDown, download: true }] : []),
-    ],
-  },
+type GlobalTab = {
+  key: DomainKey
+  name: string
+  meta: string
+  href: string
+  Icon: LucideIcon
+}
+
+const GLOBAL_TABS: GlobalTab[] = [
+  { key: 'overview', name: 'Overview', meta: 'Hero & Highlights', href: '/', Icon: LayoutDashboard },
+  { key: 'projects', name: 'Projects', meta: '8 Builds', href: '/projects', Icon: FolderKanban },
+  { key: 'databricks', name: 'Databricks', meta: '50 Verified', href: '/databricks', Icon: Database },
+  { key: 'cloud', name: 'AWS & Cloud', meta: 'Infra & Badges', href: '/cloud', Icon: Cloud },
+  { key: 'ctfs', name: 'CTFs & Hackathons', meta: '140+ DSA · Ranks', href: '/ctfs', Icon: Trophy },
+  { key: 'connect', name: 'Resume & Connect', meta: 'PDF & Links', href: '/connect', Icon: FileText },
 ]
 
 export function LeftRail({ onNavigate, scope }: { onNavigate?: () => void; scope: string }) {
-  const path = usePathname().replace(/\/+$/, '') || '/'
+  const path = usePathname()
+  const activeDomain = routeDomain(path)
   const reduced = useReducedMotion()
 
   return (
-    <LayoutGroup id={scope}>
-      <nav aria-label="Portfolio navigation" className="rail-nav">
-        {groups.map(group => {
-          const items = group.items.filter(item => item.external || item.download || item.nested || pagePaths.has(item.href))
-          if (!items.length) return null
-          return (
-            <details open key={group.label} className="rail-group">
-              <summary><span>{group.label}</span><ChevronDown size={13} /></summary>
-              <ul>
-                {items.map(({ name, href, Icon, external, download, nested }) => {
-                  const active = path === href
-                  const className = `rail-link ${nested ? 'rail-link-nested' : ''}`
-                  const content = (
-                    <>
-                      {active && (
-                        <motion.span
-                          className="active-pill"
-                          layoutId={reduced ? undefined : 'active-route'}
-                          transition={{ type: 'spring', stiffness: 390, damping: 35 }}
-                        />
-                      )}
-                      <Icon size={nested ? 12 : 15} aria-hidden="true" />
-                      <span>{name}</span>
-                      {external && <ArrowUpRight className="rail-external" size={12} />}
-                    </>
-                  )
-                  return (
-                    <li key={href}>
-                      {external || download ? (
-                        <a
-                          className={className}
-                          href={href}
-                          download={download || undefined}
-                          target={external ? '_blank' : undefined}
-                          rel={external ? 'noopener noreferrer' : undefined}
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <Link className={className} href={href} aria-current={active ? 'page' : undefined} onClick={onNavigate}>
-                          {content}
-                        </Link>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </details>
-          )
-        })}
-      </nav>
+    <LayoutGroup id={`rail-${scope}`}>
+      <div className="rail-shell">
+        <div className="rail-eyebrow">Workspace</div>
+        <nav aria-label="Primary navigation" className="rail-nav">
+          <ul>
+            {GLOBAL_TABS.map(({ key, name, meta, href, Icon }) => {
+              const active = activeDomain === key
+              return (
+                <li key={key}>
+                  <Link
+                    href={href}
+                    className={`rail-tab is-${key}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={onNavigate}
+                  >
+                    {active && (
+                      <motion.span
+                        className={`active-pill is-${key}`}
+                        layoutId={reduced ? undefined : 'global-tab-pill'}
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="rail-tab-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span className="rail-tab-copy">
+                      <strong>{name}</strong>
+                      <small>{meta}</small>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        <div className="rail-footer">
+          <div className="rail-profile">
+            <strong>{data.profile.fullName}</strong>
+            <span>Centillion Labs · 2026</span>
+          </div>
+          <div className="rail-social-row">
+            {github && (
+              <a href={github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-button">
+                <Github size={15} />
+              </a>
+            )}
+            {linkedin && (
+              <a href={linkedin.url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-button">
+                <Linkedin size={15} />
+              </a>
+            )}
+            {data.profile.email && (
+              <a href={`mailto:${data.profile.email}`} aria-label="Email" className="icon-button">
+                <Mail size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
     </LayoutGroup>
   )
 }

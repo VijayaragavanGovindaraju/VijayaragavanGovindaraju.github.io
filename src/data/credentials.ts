@@ -1,4 +1,4 @@
-export type CredentialVaultTab = 'all' | 'databricks' | 'claude-ai' | 'cloud'
+export type CredentialVaultTab = 'all' | 'databricks' | 'claude-ai' | 'cloud' | 'ctf'
 
 export type CredentialCategory =
   | 'databricks-partner'
@@ -20,7 +20,6 @@ export type Credential = {
   category: CredentialCategory
   vaultTab: Exclude<CredentialVaultTab, 'all'>
   date?: string
-  /** Leave undefined for configurable placeholder slots until you add the public verification URL. */
   credentialUrl?: string
   image?: string
   width?: number
@@ -28,7 +27,6 @@ export type Credential = {
   supportingImage?: ImageAsset
   detail?: string
   highlight?: boolean
-  /** Marks a configurable slot where you can drop in your verified badge URL / image. */
   configurable?: boolean
 }
 
@@ -38,30 +36,49 @@ export const DATABRICKS_WALLET = {
   totalCredentials: 50,
   walletUrl: 'https://credentials.databricks.com/profile/vijayaragavangovindaraju675992/wallet',
   summary:
-    'Verified Databricks Accredible wallet spanning Partner Academy governance tracks, Lakehouse architecture, Unity Gateway, Lakebase, Spark Declarative Pipelines, and Data Engineer Professional preparation.',
+    '50 verified credentials in the Databricks Accredible wallet spanning Agentic AI (Lakebase Memory, Genie), AI & Data Governance, Unity Gateway, Spark Declarative Pipelines, and Lakehouse engineering.',
   milestones: [
+    { label: 'Lakebase Agent Memory', track: 'Dec 2026' },
+    { label: 'Genie Conversational Agents', track: 'Dec 2026' },
     { label: 'AI Governance', track: 'Partner Academy' },
     { label: 'Data Governance', track: 'Partner Academy' },
-    { label: 'Unity Gateway', track: 'Lakehouse Security' },
-    { label: 'Lakebase', track: 'Operational Data' },
+    { label: 'Unity Gateway', track: 'Security' },
     { label: 'Spark Declarative Pipelines', track: 'Engineering' },
     { label: 'Azure Databricks Foundations', track: 'Cloud Platform' },
-    { label: 'Data Engineer Professional Prep', track: 'Certification Track' },
+    { label: 'DE Professional Prep', track: 'Certification Track' },
   ],
 } as const
 
 export const CREDENTIAL_COUNTS = {
   databricksTotal: 50,
   claudeAcademyTotal: 18,
-  awsAndCloudLabel: 'AWS Skill Builder & NPTEL',
+  awsAndCloudLabel: 'AWS Cloud Quest & Skill Builder',
 } as const
 
-/**
- * Single configurable registry for all verified badges, certifications, and drop-in slots.
- * To add a missing badge URL, update `credentialUrl` directly in the matching entry below.
- */
 export const credentials: Credential[] = [
-  // ── Databricks Partner Academy & Wallet Highlights (50 Verified in Wallet) ──
+  // ── Databricks Highlight Credentials (50 Verified in Accredible Wallet) ──
+  {
+    id: 'databricks-lakebase-agent-memory',
+    title: 'Building Persistent Memory for AI Agents with Lakebase',
+    issuer: 'Databricks · Accredible Wallet',
+    category: 'databricks-partner',
+    vaultTab: 'databricks',
+    date: '2026-12',
+    credentialUrl: DATABRICKS_WALLET.walletUrl,
+    detail: 'Operational Postgres-backed agent memory architecture integrated directly with Lakehouse governance and low-latency retrieval.',
+    highlight: true,
+  },
+  {
+    id: 'databricks-genie-conversational-agents',
+    title: 'Building Reliable Conversational Agents with Genie',
+    issuer: 'Databricks · Accredible Wallet',
+    category: 'databricks-partner',
+    vaultTab: 'databricks',
+    date: '2026-12',
+    credentialUrl: DATABRICKS_WALLET.walletUrl,
+    detail: 'Grounded natural-language analytics and reliable conversational BI agents governed through Unity Catalog semantics.',
+    highlight: true,
+  },
   {
     id: 'databricks-ai-governance',
     title: 'Databricks Partner Academy — AI Governance',
@@ -96,17 +113,6 @@ export const credentials: Credential[] = [
     highlight: true,
   },
   {
-    id: 'databricks-lakebase',
-    title: 'Lakebase & Operational Postgres Architecture',
-    issuer: 'Databricks · Accredible Wallet',
-    category: 'databricks-partner',
-    vaultTab: 'databricks',
-    date: '2026',
-    credentialUrl: DATABRICKS_WALLET.walletUrl,
-    detail: 'Low-latency OLTP serving integrated directly with Lakehouse analytical storage and governance.',
-    highlight: true,
-  },
-  {
     id: 'databricks-spark-declarative-pipelines',
     title: 'Spark Declarative Pipelines & CDC',
     issuer: 'Databricks · Accredible Wallet',
@@ -126,14 +132,46 @@ export const credentials: Credential[] = [
     date: '2026',
     credentialUrl: DATABRICKS_WALLET.walletUrl,
     detail: 'Core Azure Databricks workspace architecture and Data Engineer Professional exam preparation milestones.',
-    highlight: true,
+  },
+  {
+    id: 'databricks-mlflow-lifecycle',
+    title: 'MLflow Experiment Tracking & Model Lifecycle',
+    issuer: 'Databricks · Accredible Wallet',
+    category: 'databricks-partner',
+    vaultTab: 'databricks',
+    date: '2026',
+    credentialUrl: DATABRICKS_WALLET.walletUrl,
+    detail: 'Leakage-free benchmark tracking, model registry governance, and reproducible ML promotions.',
   },
 
-  // ── Claude Academy Verified Credentials (11 linked + 7 configurable drop-in slots = 18 total) ──
+  // ── Anthropic / Claude Academy Verified Credentials (18 Verified) ──
+  {
+    id: 'building-with-the-claude-api',
+    title: 'Building with the Claude API',
+    issuer: 'Anthropic · Claude Academy',
+    date: '2026-12',
+    category: 'claude-academy',
+    vaultTab: 'claude-ai',
+    detail: 'Tool use, structured outputs, prompt caching, streaming, and production agent patterns on the Claude API.',
+    highlight: true,
+  },
+  {
+    id: 'model-context-protocol-advanced-topics',
+    title: 'Model Context Protocol: Advanced Topics',
+    issuer: 'Anthropic · Claude Academy',
+    date: '2026-12-06',
+    category: 'claude-academy',
+    vaultTab: 'claude-ai',
+    image: '/assets/badges/model-context-protocol-advanced-topics.webp',
+    width: 1250,
+    height: 916,
+    credentialUrl: 'https://academy.claude.com/verify/fe3d27e3d8310c86e1829ae4c1249adb',
+    highlight: true,
+  },
   {
     id: 'ai-capabilities-and-limitations',
     title: 'AI capabilities and limitations',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-09',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -146,7 +184,7 @@ export const credentials: Credential[] = [
   {
     id: 'building-effective-human-agent-teams-beta',
     title: 'Building effective human-agent teams (beta)',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-09',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -157,22 +195,9 @@ export const credentials: Credential[] = [
     highlight: true,
   },
   {
-    id: 'model-context-protocol-advanced-topics',
-    title: 'Model Context Protocol: Advanced topics',
-    issuer: 'Claude Academy',
-    date: '2026-12-06',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    image: '/assets/badges/model-context-protocol-advanced-topics.webp',
-    width: 1250,
-    height: 916,
-    credentialUrl: 'https://academy.claude.com/verify/fe3d27e3d8310c86e1829ae4c1249adb',
-    highlight: true,
-  },
-  {
     id: 'introduction-to-model-context-protocol',
     title: 'Introduction to Model Context Protocol',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-06',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -184,7 +209,7 @@ export const credentials: Credential[] = [
   {
     id: 'introduction-to-evals',
     title: 'Introduction to evals',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-07',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -196,7 +221,7 @@ export const credentials: Credential[] = [
   {
     id: 'claude-code-in-action',
     title: 'Claude Code in action',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-07',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -208,7 +233,7 @@ export const credentials: Credential[] = [
   {
     id: 'claude-code-101',
     title: 'Claude Code 101',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-04',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -220,7 +245,7 @@ export const credentials: Credential[] = [
   {
     id: 'claude-platform-101',
     title: 'Claude Platform 101',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-04',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -232,7 +257,7 @@ export const credentials: Credential[] = [
   {
     id: 'claude-101',
     title: 'Claude 101',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-04',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -244,7 +269,7 @@ export const credentials: Credential[] = [
   {
     id: 'introduction-to-claude-cowork',
     title: 'Introduction to Claude Cowork',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-06',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -256,7 +281,7 @@ export const credentials: Credential[] = [
   {
     id: 'introduction-to-claude-tag',
     title: 'Introduction to Claude Tag',
-    issuer: 'Claude Academy',
+    issuer: 'Anthropic · Claude Academy',
     date: '2026-12-09',
     category: 'claude-academy',
     vaultTab: 'claude-ai',
@@ -265,79 +290,6 @@ export const credentials: Credential[] = [
     height: 916,
     credentialUrl: 'https://academy.claude.com/verify/b2d2f723d7ed3263fbd442a0d797956c',
   },
-  // Configurable drop-in slots (Claude Academy 12–18) — add verify URL in `credentialUrl`
-  {
-    id: 'claude-academy-slot-12',
-    title: 'Claude Academy Verified Credential #12',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-13',
-    title: 'Claude Academy Verified Credential #13',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-14',
-    title: 'Claude Academy Verified Credential #14',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-15',
-    title: 'Claude Academy Verified Credential #15',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-16',
-    title: 'Claude Academy Verified Credential #16',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-17',
-    title: 'Claude Academy Verified Credential #17',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'claude-academy-slot-18',
-    title: 'Claude Academy Verified Credential #18',
-    issuer: 'Claude Academy',
-    category: 'claude-academy',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Configurable slot — add badge title and verification URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-
-  // ── IBM AI & NPTEL Courses ──
   {
     id: 'artificial-intelligence-fundamentals',
     title: 'Artificial Intelligence Fundamentals',
@@ -350,34 +302,14 @@ export const credentials: Credential[] = [
     height: 966,
     credentialUrl: 'https://www.credly.com/badges/18223c0f-2bd4-4cf9-8ca7-4b25eea9c8b2',
   },
-  {
-    id: 'nptel-generative-ai',
-    title: 'NPTEL — Generative AI',
-    issuer: 'NPTEL / SWAYAM',
-    category: 'nptel',
-    vaultTab: 'claude-ai',
-    date: '2026',
-    detail: 'Academic certification covering foundation models, prompting, RAG, and applied generative AI. Drop certificate URL in src/data/credentials.ts.',
-    configurable: true,
-  },
-  {
-    id: 'nptel-cloud-computing',
-    title: 'NPTEL — Cloud Computing',
-    issuer: 'NPTEL / SWAYAM',
-    category: 'nptel',
-    vaultTab: 'cloud',
-    date: '2026',
-    detail: 'Distributed systems, virtualization, cloud service models, SLA, and resource orchestration. Drop certificate URL in src/data/credentials.ts.',
-    configurable: true,
-  },
 
-  // ── AWS Skill Builder Labs, Cloud Badges & Infra Certifications ──
+  // ── AWS & Cloud Badges / Labs ──
   {
     id: 'aws-cloud-quest-cloud-practitioner-training-badge',
-    title: 'AWS Cloud Quest: Cloud Practitioner – Training Badge',
+    title: 'AWS Cloud Quest: Cloud Practitioner — Training Badge',
     issuer: 'AWS Training and Certification',
     date: '2026-08-23',
-    category: 'badge',
+    category: 'aws-certification',
     vaultTab: 'cloud',
     image: '/assets/badges/aws-cloud-quest-cloud-practitioner-training-badge.webp',
     width: 601,
@@ -387,6 +319,7 @@ export const credentials: Credential[] = [
       width: 1250,
       height: 966,
     },
+    detail: 'Hands-on AWS role-based cloud lab badge covering EC2, VPC, S3, IAM, RDS, and pricing.',
     highlight: true,
   },
   {
@@ -450,6 +383,7 @@ export const credentials: Credential[] = [
       width: 1250,
       height: 847,
     },
+    highlight: true,
   },
   {
     id: 'advanced-testing-practices-using-aws-devops-tools',
@@ -475,7 +409,7 @@ export const credentials: Credential[] = [
   },
   {
     id: 'creating-an-amazon-virtual-private-cloud-vpc-with-aws-cloudformation',
-    title: 'Creating an Amazon Virtual Private Cloud (VPC) with AWS CloudFormation',
+    title: 'Creating an Amazon VPC with AWS CloudFormation',
     issuer: 'AWS Training and Certification',
     date: '2026-10-24',
     category: 'certificate',
@@ -573,54 +507,32 @@ export const credentials: Credential[] = [
     height: 884,
   },
 
-  // ── Hackathons & CTFs ──
-  {
-    id: 'h4ckc0n',
-    title: 'h4ckc0n CTF',
-    issuer: 'ESYA',
-    date: '2026',
-    category: 'ctf',
-    vaultTab: 'cloud',
-    image: '/assets/badges/h4ckc0n.webp',
-    width: 1188,
-    height: 840,
-    detail: 'Team 0xBl4ckOps placed 13th in the Low AI bracket and 57th overall.',
-  },
+  // ── CTFs & Hackathons Certificates ──
   {
     id: 'pinaka-ctf',
-    title: 'PINAKA CTF',
-    issuer: 'National Forensic Sciences University, Chennai Campus',
-    date: '2026',
+    title: 'PINAKA CTF — Ranked 36 / 117 Teams',
+    issuer: '0xBl4cKOps Online · NFSU Chennai',
+    date: '2026-10',
     category: 'ctf',
-    vaultTab: 'cloud',
+    vaultTab: 'ctf',
     image: '/assets/badges/pinaka-ctf.webp',
     width: 1250,
     height: 884,
-    detail: 'Qualifier-round participation.',
+    detail: 'Ranked 36 / 117 teams in qualifier round.',
+    highlight: true,
   },
   {
     id: 'ki-ctf-capture-the-flag',
-    title: 'KI CTF – Capture the Flag',
+    title: 'KI-CTF at Yugam 2026 — 23rd Place',
     issuer: 'Kumaraguru Institutions',
     date: '2026-03-03',
     category: 'ctf',
-    vaultTab: 'cloud',
+    vaultTab: 'ctf',
     image: '/assets/badges/ki-ctf-capture-the-flag.webp',
     width: 1250,
     height: 885,
-    detail: 'Participation at Yugam.',
-  },
-  {
-    id: 'hacksprint-26',
-    title: 'HACKSPRINT’26',
-    issuer: 'Sri Shakthi Institute of Engineering and Technology',
-    date: '2026-07-22/2026-07-23',
-    category: 'hackathon',
-    vaultTab: 'cloud',
-    image: '/assets/badges/hacksprint-26.webp',
-    width: 1250,
-    height: 867,
-    detail: 'Participation in the 24-hour hackathon.',
+    detail: '23rd Place finish at Yugam 2026.',
+    highlight: true,
   },
   {
     id: 'hackverse-2-0',
@@ -628,10 +540,34 @@ export const credentials: Credential[] = [
     issuer: 'Karpagam College of Engineering',
     date: '2026-09-25',
     category: 'hackathon',
-    vaultTab: 'cloud',
+    vaultTab: 'ctf',
     image: '/assets/badges/hackverse-2-0.webp',
     width: 938,
     height: 1250,
-    detail: 'Certificate of appreciation for active participation.',
+    detail: 'Active participant certificate of appreciation.',
+  },
+  {
+    id: 'hacksprint-26',
+    title: "HackSprint'26 24-Hour Hackathon",
+    issuer: 'Sri Shakthi Institute of Engineering and Technology',
+    date: '2026-07-22/2026-07-23',
+    category: 'hackathon',
+    vaultTab: 'ctf',
+    image: '/assets/badges/hacksprint-26.webp',
+    width: 1250,
+    height: 867,
+    detail: 'Participant in the 24-hour engineering hackathon.',
+  },
+  {
+    id: 'h4ckc0n',
+    title: 'h4ckc0n CTF',
+    issuer: 'ESYA',
+    date: '2026',
+    category: 'ctf',
+    vaultTab: 'ctf',
+    image: '/assets/badges/h4ckc0n.webp',
+    width: 1188,
+    height: 840,
+    detail: 'Team 0xBl4ckOps placed 13th in the Low AI bracket and 57th overall.',
   },
 ]

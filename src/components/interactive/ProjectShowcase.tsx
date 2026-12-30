@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Github, Lock } from 'lucide-react'
 import { portfolioData as data, type Project } from '@/data/portfolioData'
 import { categoryLabels, projectPath, skillPath, visibilityLabels } from '@/lib/routes'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
+import { ProjectDomainExperience } from './ProjectExperiences'
 import { Modal } from './Modal'
 import { ProjectCard } from './ProjectCard'
 
@@ -34,26 +35,17 @@ export function ProjectDeepDiveDrawer({
         <p className="drawer-summary">{project.summary}</p>
 
         <div className="button-row">
-          <Link className="button button-primary" href={projectPath(project.slug)} onClick={onClose}>
-            Full Case Study Page <ArrowRight size={15} />
+          <Link className="button button-primary button-small" href={projectPath(project.slug)} onClick={onClose}>
+            Dedicated Page <ArrowRight size={14} />
           </Link>
           {project.repoUrl && (
-            <a className="button" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-              <Github size={15} /> Public GitHub <ArrowUpRight size={14} />
+            <a className="button button-small" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              <Github size={14} /> Public GitHub <ArrowUpRight size={13} />
             </a>
           )}
         </div>
 
-        {project.metrics.length > 0 && (
-          <dl className="project-metrics panel" style={{ padding: 14 }}>
-            {project.metrics.map(metric => (
-              <div key={metric.label}>
-                <dt>{metric.label}</dt>
-                <dd>{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <ProjectDomainExperience project={project} />
 
         <ArchitectureDiagram project={project} />
 
@@ -63,21 +55,10 @@ export function ProjectDeepDiveDrawer({
             <p>{project.problem}</p>
           </section>
           <section className="panel detail-panel">
-            <h3>Architecture Solution</h3>
+            <h3>Solution</h3>
             <p>{project.solution}</p>
           </section>
         </div>
-
-        {project.features.length > 0 && (
-          <section className="panel detail-panel">
-            <h3>Key Highlights</h3>
-            <ul className="detail-list">
-              {project.features.map(feature => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <section className="panel detail-panel">
           <h3>Tech Stack</h3>
@@ -92,7 +73,7 @@ export function ProjectDeepDiveDrawer({
 
         {!project.repoUrl && (
           <p className="eyebrow">
-            No private URL or confidential client identifiers exposed — architecture summary only.
+            No private URL or confidential client names exposed — sanitized architecture summary only.
           </p>
         )}
       </div>
@@ -100,20 +81,20 @@ export function ProjectDeepDiveDrawer({
   )
 }
 
-export function FeaturedProjectsShowcase() {
+export function FeaturedProjectsShowcase({ limit }: { limit?: number }) {
   const [selected, setSelected] = useState<Project | null>(null)
-  const featured = data.projects.filter(project => project.featured)
+  const featured = data.projects.filter(project => project.featured).slice(0, limit ?? data.projects.length)
 
   return (
     <section id="projects" aria-labelledby="projects-showcase-heading">
       <div className="section-header">
         <div>
-          <span className="eyebrow">Builder Center Case Studies</span>
-          <h2 id="projects-showcase-heading">Featured Systems &amp; Architectures</h2>
-          <p>Public repositories link directly to GitHub. Active builds, research highlights, private architectures, and sanitized case studies expose high-level topology only.</p>
+          <span className="eyebrow">Built Systems</span>
+          <h2 id="projects-showcase-heading">Featured Projects</h2>
+          <p>Click Quick Experience for an interactive domain simulation &amp; fit-to-view architecture diagram.</p>
         </div>
         <Link className="text-link" href="/projects">
-          Full Catalog ({data.projects.length}) <ArrowRight size={15} />
+          All {data.projects.length} Projects <ArrowRight size={15} />
         </Link>
       </div>
 

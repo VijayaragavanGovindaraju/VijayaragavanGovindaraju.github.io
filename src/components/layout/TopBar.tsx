@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { Github, Layers, Menu, QrCode, Search } from 'lucide-react'
+import { FileDown, Layers, Menu, QrCode, Search } from 'lucide-react'
 import { portfolioData as data } from '@/data/portfolioData'
-import { github } from '@/lib/routes'
 import { PixelAvatar } from '@/components/interactive/PixelAvatar'
 import { ThemeToggle } from '@/components/interactive/ThemeToggle'
 
@@ -21,39 +20,35 @@ export function TopBar({ onMenu, onSearch, onQr }: { onMenu: () => void; onSearc
           <Menu size={19} />
         </button>
         <Link href="/" className="brand-link">
-          <span className="brand-icon" aria-hidden="true"><Layers size={17} /></span>
+          <span className="brand-icon" aria-hidden="true"><Layers size={16} /></span>
           <PixelAvatar size={26} />
           <span>
-            Builder Center
-            <span className="brand-name"> <span aria-hidden="true">{"//"}</span> {data.profile.fullName}</span>
+            {data.profile.fullName}
+            <span className="brand-name"> <span aria-hidden="true">{"//"}</span> Builder Center</span>
           </span>
         </Link>
       </div>
 
       <button type="button" className="search-button" aria-label="Search or jump to" aria-haspopup="dialog" onClick={onSearch}>
         <Search size={15} />
-        <span>Search stack, projects, badges…</span>
+        <span>Jump to projects, Databricks, skills…</span>
         <kbd>{shortcut}</kbd>
       </button>
 
       <div className="top-actions">
-        {data.profile.availability && (
-          <span className="status-pill">
-            <span className="status-dot" aria-hidden="true" />
-            {data.profile.availability}
-          </span>
-        )}
+        <span className="status-pill">
+          <span className="status-dot" aria-hidden="true" />
+          Centillion Labs
+        </span>
         <ThemeToggle />
-        {github && (
-          <a className="icon-button top-github" aria-label="GitHub profile" href={github.url} target="_blank" rel="noopener noreferrer">
-            <Github size={17} />
+        {data.profile.resumePath && (
+          <a className="button button-small top-resume" href={data.profile.resumePath} download>
+            <FileDown size={14} /><span>Resume</span>
           </a>
         )}
-        {data.profile.portfolioUrl && (
-          <button type="button" className="button button-small top-qr" onClick={onQr} aria-label="Open Builder QR" aria-haspopup="dialog">
-            <QrCode size={15} /><span>QR</span>
-          </button>
-        )}
+        <button type="button" className="button button-small top-qr" onClick={onQr} aria-label="Open Portfolio QR" aria-haspopup="dialog">
+          <QrCode size={14} /><span>QR</span>
+        </button>
       </div>
     </header>
   )
